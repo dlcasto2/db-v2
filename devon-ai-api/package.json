@@ -6,6 +6,7 @@
   "description": "Standalone backend API for Devon AI. Mounts the existing app/ai-* route handlers on their own server.",
   "scripts": {
     "dev": "tsx watch src/server.ts",
+    "build": "cd .. && pnpm exec esbuild devon-ai-api/src/server.ts --bundle --platform=node --format=esm --splitting --outdir=devon-ai-api/dist --target=node22 --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\" --external:@anthropic-ai/claude-agent-sdk --external:@anthropic-ai/claude-agent-sdk-linux-x64 --external:@anthropic-ai/claude-agent-sdk-linux-x64-musl",
     "start": "tsx src/server.ts",
     "typecheck": "tsc -p . --noEmit"
   },
@@ -15,6 +16,7 @@
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
+    "esbuild": "^0.25.0",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0"
   },
