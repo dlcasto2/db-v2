@@ -89,8 +89,12 @@ export function buildFccSdkEnv(env: Env): Record<string, string | undefined> {
   out.ANTHROPIC_SMALL_FAST_MODEL = clean(env.DEVON_FCC_SMALL_MODEL) || model
   if (clean(env.ANTHROPIC_CUSTOM_HEADERS)) out.ANTHROPIC_CUSTOM_HEADERS = env.ANTHROPIC_CUSTOM_HEADERS
 
-  out.CLAUDE_CONFIG_DIR = "/tmp/claude-agent-sdk"
-  out.CLAUDE_CODE_TMPDIR = "/tmp"
+  // Spelled as runtime calls, not plain literals: the Prisma Compute packager
+  // statically evaluates assignments of absolute path literals and treats them
+  // as build assets — a plain "/tmp" makes it glob all of /tmp into the deploy
+  // bundle and fail. The runtime values are identical.
+  out.CLAUDE_CONFIG_DIR = "/tmp/claude-agent-sdk".slice(0)
+  out.CLAUDE_CODE_TMPDIR = "/tmp".slice(0)
   return out
 }
 
@@ -132,7 +136,7 @@ export function buildSdkEnv(env: Env): Record<string, string | undefined> {
   out.ANTHROPIC_SMALL_FAST_MODEL = clean(env.AI_GATEWAY_SMALL_MODEL) || clean(env.ANTHROPIC_SMALL_FAST_MODEL) || model
   if (clean(env.ANTHROPIC_CUSTOM_HEADERS)) out.ANTHROPIC_CUSTOM_HEADERS = env.ANTHROPIC_CUSTOM_HEADERS
 
-  out.CLAUDE_CONFIG_DIR = "/tmp/claude-agent-sdk"
-  out.CLAUDE_CODE_TMPDIR = "/tmp"
+  out.CLAUDE_CONFIG_DIR = "/tmp/claude-agent-sdk".slice(0)
+  out.CLAUDE_CODE_TMPDIR = "/tmp".slice(0)
   return out
 }

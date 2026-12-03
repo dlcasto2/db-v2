@@ -50,6 +50,9 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
+  // Prisma Compute ships the standalone build output (server.js plus its traced
+  // node_modules), so the deploy runs exactly what `next build` produces.
+  output: "standalone",
   images: {
     unoptimized: true,
   },

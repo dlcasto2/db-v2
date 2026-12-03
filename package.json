@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "next build",
+    "build": "next build && pnpm --dir devon-ai-api run build",
     "dev": "next dev",
     "lint": "next lint",
     "start": "next start",
@@ -13,6 +13,9 @@
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "^0.3.296",
     "@anthropic-ai/sdk": "^0.97.1",
+    "@prisma/composer": "0.40.0",
+    "@prisma/composer-prisma-cloud": "0.40.0",
+    "@prisma/orm-postgres": "8.0.0-rc.25",
     "@e2b/code-interpreter": "^2.9.0",
     "@ffmpeg/core": "0.12.9",
     "@ffmpeg/ffmpeg": "^0.12.15",
@@ -54,6 +57,7 @@
     "date-fns": "4.1.0",
     "embla-carousel-react": "8.5.1",
     "eruda": "^3.4.3",
+    "effect": "4.1.4",
     "geist": "^1.3.1",
     "input-otp": "1.4.1",
     "jsdom": "28.1.0",
@@ -61,6 +65,7 @@
     "lucide-react": "^0.454.0",
     "next": "16.2.11",
     "next-themes": "^0.4.6",
+    "pg": "^8.22.0",
     "react": "19.1.0",
     "react-day-picker": "9.8.0",
     "react-dom": "19.1.0",
@@ -82,11 +87,23 @@
     "@tailwindcss/postcss": "^4.1.9",
     "@types/jsdom": "^28.0.3",
     "@types/node": "^22",
+    "@types/pg": "^8.20.0",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "esbuild": "^0.25.0",
+    "hono": "^4.6.0",
+    "@hono/node-server": "^1.13.0",
     "postcss": "^8.5",
+    "prisma": "8.0.0-rc.35",
     "tailwindcss": "^4.1.9",
     "tw-animate-css": "1.3.3",
     "typescript": "^5"
+  },
+  "pnpm": {
+    "overrides": {
+      "@effect/platform-bun": "4.1.4",
+      "@effect/platform-node": "4.1.4",
+      "@effect/platform-node-shared": "4.1.4"
+    }
   }
 }
