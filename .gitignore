@@ -9,3 +9,5 @@ next-env.d.ts
 # deploy (ffmpeg.wasm's ~10 MB core, gzipped and split) — never hand-edited,
 # so there's nothing here worth tracking in git.
 public/vendor/ffmpeg-core/
+.prisma-composer/
+.alchemy/
