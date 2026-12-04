@@ -101,6 +101,7 @@
   },
   "pnpm": {
     "overrides": {
+      "effect": "4.1.4",
       "@effect/platform-bun": "4.1.4",
       "@effect/platform-node": "4.1.4",
       "@effect/platform-node-shared": "4.1.4"

@@ -259,6 +259,15 @@ function InternalDevonTab({
             />
           ) : appPage === "go-fish" ? (
             <GoFishPage onOpenApps={() => onOpenApps(tab.id)} />
+          ) : appPage === "dev-tracker" ? (
+            <div className="flex min-h-0 w-full flex-col">
+              <div className="border-b border-border bg-toolbar px-4 py-2">
+                <button type="button" onClick={() => onOpenApps(tab.id)} className="text-sm hover:underline">
+                  Back to Apps
+                </button>
+              </div>
+              <iframe title="Development Tracker" src="/apps/dev-tracker/index.html" className="min-h-0 w-full flex-1 border-0" />
+            </div>
           ) : appPage === "html-lab" ? (
             <HtmlLabPage onOpenApps={() => onOpenApps(tab.id)} />
           ) : (
