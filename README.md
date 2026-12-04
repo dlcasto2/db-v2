@@ -31,6 +31,7 @@ Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4 and shadcn/ui.
   - **Prompt Gen** (`devon://apps/prompt-gen`): turns a rough idea into ready-to-use prompts, offline.
   - **Go Fish** (`devon://apps/go-fish`): single-player Go Fish against the computer, with a discard pile.
   - **HTML Lab** (`devon://apps/html-lab`): edit HTML, CSS and JavaScript side by side, open a project folder with local assets, and see a live preview in a restricted sandbox.
+  - **Development Tracker** (`devon://apps/dev-tracker`): log commits, CI runs, calculator artifacts and device tests, compare terrain and textures, and pin verified build snapshots. Records stay in browser storage. Use JSON Export and Import to back up or transfer records, including records from a separate tracker deployment.
 - **Games:** open `devon://games`, the Games button on the new tab page, or ⋮ → Games. See [Games](#games).
 
 ### Keyboard shortcuts
